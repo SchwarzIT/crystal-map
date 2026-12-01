@@ -18,7 +18,7 @@ class SourceMapperModel(
     ISourceMapperModel<Element> {
     override val typeParams: List<String> =
         (source as Symbol.ClassSymbol).typeParameters.mapNotNull {
-            ElementUtil.splitGenericIfNeeded(it.asType().toString())[0]
+            ElementUtil.splitGenericIfNeeded(ElementUtil.typeString(it.asType()))[0]
         }
 
     override val declaringName = DeclaringName(source.asType())

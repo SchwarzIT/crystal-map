@@ -57,7 +57,7 @@ object ProcessingContext {
         override val typeParams: List<DeclaringName>
 
         init {
-            ElementUtil.splitGenericIfNeeded(typeMirror.toString()).apply {
+            ElementUtil.splitGenericIfNeeded(ElementUtil.typeString(typeMirror)).apply {
                 name = this[0]
                 val typeArgs: List<TypeMirror> =
                     (typeMirror as? Type.ClassType?)?.let { it.typeArguments }
@@ -154,7 +154,7 @@ object ProcessingContext {
                 env.typeUtils.boxedClass(it)
             }
                 ?: env.elementUtils.getTypeElement(
-                    ElementUtil.splitGenericIfNeeded(typeMirror.toString())[0],
+                    ElementUtil.splitGenericIfNeeded(ElementUtil.typeString(typeMirror))[0],
                 )
                 ?: env.elementUtils.getTypeElement(name)
     }

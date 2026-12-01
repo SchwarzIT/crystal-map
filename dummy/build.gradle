@@ -14,6 +14,11 @@ apply plugin: 'kotlin'
 apply plugin: 'kotlin-kapt'
 apply plugin: "com.google.devtools.ksp"
 
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
 def buildDirPath = layout.buildDirectory.get().asFile.absolutePath
 
 kapt {
